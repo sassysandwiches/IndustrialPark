@@ -9,7 +9,7 @@ This unofficial fork of [Industrial Park](https://github.com/igorseabra4/Industr
 
 ## What's different in this version?
 
-- **BSP imports** now write vertex normals when **Normals** is checked and disable normal-based lighting when it is unchecked. This fixes a level-loading crash reproduced in *Scooby-Doo! Night of 100 Frights* on Dolphin. To repair an affected BSP, reimport the source model and save the archive.
+- **BSP imports** now write vertex normals when **Normals** is checked and disable normal-based lighting when it is unchecked. This fixes a level-loading crash reproduced in *Scooby-Doo! Night of 100 Frights* on Dolphin. Previously compromised BSP files can be repaired by simply using this version and re-importing geometry for the BSP. **Please remember to click the button for building collision otherwise your player will fall through the floor.** 
 - **Application updates** come from [this fork's releases](https://github.com/sassysandwiches/IndustrialPark/releases). Shared [editor resources](https://github.com/igorseabra4/IndustrialPark-EditorFiles) still come from the original project.
 
 ## Supported games
