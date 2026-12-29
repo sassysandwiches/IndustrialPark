@@ -11,8 +11,8 @@ namespace IndustrialPark
 
         public const string WikiLink = "https://www.heavyironmodding.org/wiki/";
         private const string DiscordLink = "https://discord.gg/9eAE6UB";
-        private const string SourceLink = "https://github.com/igorseabra4/IndustrialPark";
-        private const string IssuesLink = "https://github.com/igorseabra4/IndustrialPark/issues";
+        private const string SourceLink = "https://github.com/sassysandwiches/IndustrialPark";
+        private const string ReleasesLink = SourceLink + "/releases";
 
         public AboutBox()
         {
@@ -20,8 +20,8 @@ namespace IndustrialPark
 
             welcomeLayout.Controls.Add(CreateLinkLabel("Wiki - Use Guide and Modding Information", WikiLink), 0, 3);
             welcomeLayout.Controls.Add(CreateLinkLabel("Discord Server", DiscordLink), 0, 4);
-            welcomeLayout.Controls.Add(CreateLinkLabel("Source on GitHub", SourceLink), 0, 5);
-            welcomeLayout.Controls.Add(CreateLinkLabel("Report Issues and Feature Requests", IssuesLink), 0, 6);
+            welcomeLayout.Controls.Add(CreateLinkLabel("Source code on GitHub", SourceLink), 0, 5);
+            welcomeLayout.Controls.Add(CreateLinkLabel("Downloads and release notes", ReleasesLink), 0, 6);
 
             labelProductName.Text = $"Industrial Park {new IPversion().version}";
             if (!string.IsNullOrWhiteSpace(ArchiveEditors.ArchiveEditor.IconPackTitle))

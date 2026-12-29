@@ -106,6 +106,18 @@ public class UpdaterTests : IDisposable
     }
 
     [Fact]
+    public void NoPublishedReleaseDoesNotTriggerAnUpdate()
+    {
+        var provider = new FakeReleaseProvider(null, null);
+        var service = new UpdateService(provider);
+
+        Assert.Null(service.GetAvailableRelease("1.0.0"));
+        Assert.Null(service.GetAvailableRelease("1.0.0", true, out int comparison));
+        Assert.Equal(0, comparison);
+        Assert.Equal(0, provider.DownloadCount);
+    }
+
+    [Fact]
     public void UpdateNotAvailableWhenVersionMatches()
     {
         var release = new ReleaseInfo { TagName = "v1.0.0", Name = "1.0.0", Body = "", DownloadUrl = "dummy" };

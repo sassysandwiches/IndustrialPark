@@ -40,7 +40,7 @@ try {
     $updater = Join-Path $app 'Updater.exe'
     $rejectedRelease = Join-Path $root 'rejected.json'
     $rejectedError = Join-Path $root 'rejected-error.txt'
-    $rejectedCheck = Start-Process -FilePath $updater -ArgumentList @('--test-check', "`"$rejectedRelease`"", 'https://example.com/') -WorkingDirectory $app -RedirectStandardError $rejectedError -PassThru
+    $rejectedCheck = Start-Process -WindowStyle Hidden -FilePath $updater -ArgumentList @('--test-check', "`"$rejectedRelease`"", 'https://example.com/') -WorkingDirectory $app -RedirectStandardError $rejectedError -PassThru
     $null = $rejectedCheck.Handle
     if (-not $rejectedCheck.WaitForExit(30000)) { throw 'The non-loopback test check timed out.' }
     if ($rejectedCheck.ExitCode -ne 3 -or (Test-Path -LiteralPath $rejectedRelease) -or
@@ -58,7 +58,8 @@ try {
             Write-Output "PORT:$port"
             $origin = "http://127.0.0.1:$port"
             $seen = @()
-            while ($seen.Count -lt 2) {
+            $latestPath = '/api/v3/repos/sassysandwiches/IndustrialPark/releases/latest'
+            while ($seen.Count -lt 3) {
                 $client = $listener.AcceptTcpClient()
                 try {
                     $stream = $client.GetStream()
@@ -66,7 +67,13 @@ try {
                     $request = $reader.ReadLine()
                     do { $header = $reader.ReadLine() } while ($null -ne $header -and $header.Length -gt 0)
                     $path = ($request -split ' ')[1]
-                    if ($path -eq '/api/v3/repos/igorseabra4/IndustrialPark/releases/latest') {
+                    $status = '200 OK'
+                    if ($path -eq $latestPath -and $seen.Count -eq 0) {
+                        # Simulate the fork before its first public release.
+                        $status = '404 Not Found'
+                        $bytes = [Text.Encoding]::UTF8.GetBytes('{"message":"Not Found"}')
+                        $type = 'application/json'
+                    } elseif ($path -eq $latestPath) {
                         $body = @{
                             tag_name = $releaseTag
                             name = "Test $releaseTag"
@@ -84,7 +91,7 @@ try {
                     } else {
                         throw "Unexpected test server request: $request"
                     }
-                    $headers = [Text.Encoding]::ASCII.GetBytes("HTTP/1.1 200 OK`r`nContent-Type: $type`r`nContent-Length: $($bytes.Length)`r`nConnection: close`r`n`r`n")
+                    $headers = [Text.Encoding]::ASCII.GetBytes("HTTP/1.1 $status`r`nContent-Type: $type`r`nContent-Length: $($bytes.Length)`r`nConnection: close`r`n`r`n")
                     $stream.Write($headers, 0, $headers.Length)
                     $stream.Write($bytes, 0, $bytes.Length)
                     $stream.Flush()
@@ -109,8 +116,15 @@ try {
     $portEvent = $events | Where-Object { $_ -like 'PORT:*' } | Select-Object -First 1
     if (-not $portEvent) { throw 'The fake release server did not start.' }
     $origin = 'http://127.0.0.1:' + $portEvent.Substring(5) + '/'
+    $emptyError = Join-Path $root 'empty-error.txt'
+    $check = Start-Process -WindowStyle Hidden -FilePath $updater -ArgumentList @('--test-check', "`"$release`"", $origin) -WorkingDirectory $app -RedirectStandardError $emptyError -PassThru
+    $null = $check.Handle
+    if (-not $check.WaitForExit(30000) -or $check.ExitCode -ne 1 -or (Test-Path -LiteralPath $release)) {
+        throw "Expected no update before the first release. $(Get-Content -LiteralPath $emptyError -Raw)"
+    }
+
     $checkError = Join-Path $root 'check-error.txt'
-    $check = Start-Process -FilePath $updater -ArgumentList @('--test-check', "`"$release`"", $origin) -WorkingDirectory $app -RedirectStandardError $checkError -PassThru
+    $check = Start-Process -WindowStyle Hidden -FilePath $updater -ArgumentList @('--test-check', "`"$release`"", $origin) -WorkingDirectory $app -RedirectStandardError $checkError -PassThru
     $null = $check.Handle
     if (-not $check.WaitForExit(60000)) { throw 'The updater check timed out.' }
     if ($check.ExitCode -ne 0) {
@@ -123,10 +137,10 @@ try {
         throw 'The updater selected the wrong release or asset.'
     }
 
-    $exited = Start-Process -FilePath $env:ComSpec -ArgumentList '/c exit 0' -Wait -PassThru
+    $exited = Start-Process -WindowStyle Hidden -FilePath $env:ComSpec -ArgumentList '/c exit 0' -Wait -PassThru
     $target = Join-Path $root 'restart.cmd'
     Set-Content -LiteralPath $target -Encoding ASCII -Value @('@echo off', '> "%~dp0restarted.txt" echo restarted')
-    $bootstrap = Start-Process -FilePath $updater -ArgumentList @('--apply', "`"$target`"", "`"$release`"", $exited.Id.ToString()) -WorkingDirectory $app -PassThru
+    $bootstrap = Start-Process -WindowStyle Hidden -FilePath $updater -ArgumentList @('--apply', "`"$target`"", "`"$release`"", $exited.Id.ToString()) -WorkingDirectory $app -PassThru
     $null = $bootstrap.Handle
     if (-not $bootstrap.WaitForExit(30000)) { throw 'The updater bootstrap timed out.' }
     if ($bootstrap.ExitCode -ne 0) { throw "The updater bootstrap failed with exit code $($bootstrap.ExitCode)." }
@@ -143,7 +157,7 @@ try {
     if (-not (Wait-Job -Job $job -Timeout 15)) { throw 'The fake release server did not finish.' }
     $events += @(Receive-Job -Job $job)
     if ($job.State -ne 'Completed' -or
-        $events -notcontains 'REQUEST:/api/v3/repos/igorseabra4/IndustrialPark/releases/latest' -or
+        $events -notcontains 'REQUEST:/api/v3/repos/sassysandwiches/IndustrialPark/releases/latest' -or
         $events -notcontains 'REQUEST:/asset.zip') {
         throw 'The updater did not query and download from the fake release server.'
     }
