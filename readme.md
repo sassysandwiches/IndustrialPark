@@ -44,18 +44,6 @@ The tool (whose namesake is one of the levels in Battle For Bikini Bottom) can c
 
 This repository and the releases are provided as-is. No original game files are included, and you must provide your own copy of one of the games to use Industrial Park.
 
-## Build from source
-
-With Git and the .NET 10 SDK installed on Windows, clone the fork with its submodules and build the solution.
-
-```powershell
-git clone --recurse-submodules https://github.com/sassysandwiches/IndustrialPark.git
-cd IndustrialPark
-dotnet build IndustrialPark.sln -c Release -m:1
-```
-
-The editor is at `IndustrialPark\bin\Release\net10.0-windows\IndustrialPark.exe`. Keep RenderWareFile at the commit selected by this repository for compatibility. See [build and packaging instructions](build.md) for details.
-
 ## How to Use
 Please see the project's [page on the Heavy Iron Modding wiki](https://heavyironmodding.org/wiki/Industrial_Park_(level_editor)) for additional information, including the links to the complete user guide/tutorials. It's highly recommended to read the [Essentials Series](https://heavyironmodding.org/wiki/Essentials_Series), which teaches the basics of how to create mods using Industrial Park.
 
