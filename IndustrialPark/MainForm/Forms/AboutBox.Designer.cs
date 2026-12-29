@@ -111,7 +111,7 @@ namespace IndustrialPark
             welcomeText.Name = "welcomeText";
             welcomeText.Size = new System.Drawing.Size(534, 54);
             welcomeText.TabIndex = 1;
-            welcomeText.Text = "Sassysandwiches Edition is an unofficial fork of Industrial Park.\nOpen a HIP or HOP archive to start editing game assets.";
+            welcomeText.Text = "This is the Sassysandwiches fork of Industrial Park.\nOpen a HIP or HOP archive to start editing game assets.";
             welcomeText.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // resourcesLabel
@@ -141,7 +141,7 @@ namespace IndustrialPark
             checkForUpdatesOnStartup.Name = "checkForUpdatesOnStartup";
             checkForUpdatesOnStartup.Size = new System.Drawing.Size(228, 17);
             checkForUpdatesOnStartup.TabIndex = 2;
-            checkForUpdatesOnStartup.Text = "Check for Sassysandwiches Edition updates daily at startup";
+            checkForUpdatesOnStartup.Text = "Check for updates to the Sassysandwiches fork daily at startup";
             checkForUpdatesOnStartup.CheckedChanged += checkForUpdatesOnStartup_CheckedChanged;
             // 
             // tabAbout
@@ -220,7 +220,7 @@ namespace IndustrialPark
             Padding = new System.Windows.Forms.Padding(3);
             ShowIcon = false;
             StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            Text = "Industrial Park — Sassysandwiches Edition";
+            Text = "Industrial Park — Sassysandwiches fork";
             tabControl.ResumeLayout(false);
             tabWelcome.ResumeLayout(false);
             welcomeLayout.ResumeLayout(false);
