@@ -118,7 +118,10 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="aboutText.Text" xml:space="preserve">
-    <value>Industrial Park is a HIP/HOP archive viewer and editor for games created by Heavy Iron Studios: Scooby-Doo: Night of 100 Frights, SpongeBob SquarePants: Battle for Bikini Bottom, The SpongeBob SquarePants Movie, The Incredibles, The Incredibles: Rise of the Underminer, and the Ratatouille Jan 18, 2006 prototype.
+    <value>Sassysandwiches Edition is an unofficial fork maintained by sassysandwiches.
+This edition fixes BSP imports with vertex normals enabled or disabled.
+
+Industrial Park is a HIP/HOP archive viewer and editor for games created by Heavy Iron Studios: Scooby-Doo: Night of 100 Frights, SpongeBob SquarePants: Battle for Bikini Bottom, The SpongeBob SquarePants Movie, The Incredibles, The Incredibles: Rise of the Underminer, and the Ratatouille Jan 18, 2006 prototype.
 
 Created by igorseabra4, Pepperpot, EnergyDrink, and friends and contributors from the Heavy Iron Modding community.
 Special thanks to: actualchatterteeth, Dark, Joey, MinecraftFreak73, Seil, Suprnova, TetraxZ, and everyone who contributed with research, code, discoveries and good morale.

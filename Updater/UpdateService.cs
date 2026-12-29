@@ -40,6 +40,12 @@ public sealed class UpdateService
             throw new InvalidDataException($"Invalid installed application version: {currentVersion}");
 
         ReleaseInfo latest = provider.GetLatestRelease();
+        if (latest == null)
+        {
+            comparison = 0;
+            return null;
+        }
+
         string tag = latest.TagName;
         if (string.IsNullOrWhiteSpace(tag) || tag[0] != 'v' ||
             !Version.TryParse(tag[1..], out Version available))

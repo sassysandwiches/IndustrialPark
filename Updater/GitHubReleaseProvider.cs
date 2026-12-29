@@ -8,7 +8,7 @@ using System.Net.Http;
 namespace IndustrialPark.Updater;
 
 internal sealed class GitHubReleaseProvider(
-    string owner = "igorseabra4",
+    string owner = "sassysandwiches",
     string repo = "IndustrialPark",
     Uri apiUrl = null
 ) : IReleaseProvider
@@ -18,7 +18,17 @@ internal sealed class GitHubReleaseProvider(
         var client = apiUrl == null
             ? new GitHubClient(new ProductHeaderValue("IP"))
             : new GitHubClient(new ProductHeaderValue("IP"), apiUrl);
-        Release latest = client.Repository.Release.GetLatest(owner, repo).GetAwaiter().GetResult();
+        Release latest;
+        try
+        {
+            latest = client.Repository.Release.GetLatest(owner, repo).GetAwaiter().GetResult();
+        }
+        catch (NotFoundException)
+        {
+            // GitHub returns 404 until the fork publishes its first stable release.
+            return null;
+        }
+
         string expectedName = $"IndustrialPark_{latest.TagName}.zip";
         ReleaseAsset asset = latest.Assets.SingleOrDefault(a => string.Equals(a.Name, expectedName, StringComparison.OrdinalIgnoreCase))
             ?? throw new InvalidDataException($"Release {latest.TagName} is missing the expected asset {expectedName}.");
